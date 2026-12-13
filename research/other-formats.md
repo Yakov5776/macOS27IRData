@@ -1,6 +1,6 @@
 # Related binary formats in the research project
 
-Scotty uses the following steering data in the reconstructed stereo upmixer.
+Scotty uses the following steering data in the reconstructed stereo upmixer. [Scotty signal flow and preset comparison](scotty.md)
 
 ## SCTYTB01 (included)
 

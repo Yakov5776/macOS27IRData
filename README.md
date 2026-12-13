@@ -14,7 +14,7 @@ Read [SPEC.md](SPEC.md), [AU preset formats](research/aupreset.md), [other binar
 
 ## Which files make up the headphone render?
 
-For General or Movie, the renderer combines three banks from the same category. HRIR supplies the directional direct path, BRIR supplies directional early reflections, and Reverb supplies a shared stereo late tail. The mixer preset supplies the channel positions and gains. Stereo input also uses the Scotty upmixer and its steering tables. Playing one exported HRIR exercises only the direct filter. [General and Movie processing notes](SPEC.md#applying-the-general-and-movie-banks)
+For General or Movie, the renderer combines three banks from the same category. HRIR supplies the directional direct path, BRIR supplies directional early reflections, and Reverb supplies a shared stereo late tail. The mixer preset supplies the channel positions and gains. For stereo input, Scotty estimates center and surround feeds from the level and phase relationships between left and right. Playing one exported HRIR exercises only the direct filter. [How Scotty and the headphone signal path work](research/scotty.md) · [General and Movie room timing](SPEC.md#applying-the-general-and-movie-banks)
 
 The reconstructed route uses six General/Movie IRs, eight AU presets across the supported input layouts, and the steering table package. The FT, APAC_BCM, and SEIR inventory entries describe the archived bytes. Their native playback routing remains unverified. [IR inventory and bank comparisons](research/ir-inventory.md)
 

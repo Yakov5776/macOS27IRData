@@ -1,17 +1,21 @@
 # IR inventory
 
-All are 48,000 Hz, int16 coefficients, float32 stored delays. Every record was decoded and checked for finite values; exact payload sizes match. Zero in the last two columns includes an absent metadata key.
+All are 48,000 Hz, int16 coefficients, float32 stored delays. Every record was decoded and checked for finite values; exact payload sizes match. A dash indicates that the metadata key is absent.
 
 | File | Records | Channels | Taps/channel | Axes in storage order | Baked delay | Modeling delay (samples) |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| BRIR_APAC_BCM.ir | 72 | 2 | 1536 | Azimuth | 1 | 0 |
-| BRIR_FT.ir | 72 | 2 | 768 | Azimuth | 1 | 0 |
-| BRIR_General_2026.ir | 72 | 2 | 1536 | Azimuth | 1 | 0 |
-| BRIR_Movie_2026.ir | 72 | 2 | 1024 | Azimuth | 1 | 0 |
+| BRIR_APAC_BCM.ir | 72 | 2 | 1536 | Azimuth | 1 | - |
+| BRIR_FT.ir | 72 | 2 | 768 | Azimuth | 1 | - |
+| BRIR_General_2026.ir | 72 | 2 | 1536 | Azimuth | 1 | - |
+| BRIR_Movie_2026.ir | 72 | 2 | 1024 | Azimuth | 1 | - |
 | HRIR_General.ir | 2842 | 2 | 128 | Elevation, Azimuth | 1 | 48 |
-| HRIR_Movie.ir | 2842 | 2 | 64 | Elevation, Azimuth | 0 | 0 |
-| Reverb_APAC_BCM.ir | 1 | 2 | 8192 | Azimuth | 1 | 0 |
-| Reverb_FT.ir | 1 | 2 | 3072 | Azimuth | 1 | 0 |
-| Reverb_General_2026.ir | 1 | 2 | 8192 | Azimuth | 1 | 0 |
-| Reverb_Movie_2026.ir | 1 | 2 | 16384 | Azimuth | 1 | 0 |
-| SEIR_APAC_BCM.ir | 380 | 1 | 1024 | Elevation, Azimuth, InputChannel | 0 | 0 |
+| HRIR_Movie.ir | 2842 | 2 | 64 | Elevation, Azimuth | - | - |
+| Reverb_APAC_BCM.ir | 1 | 2 | 8192 | Azimuth | 1 | - |
+| Reverb_FT.ir | 1 | 2 | 3072 | Azimuth | 1 | - |
+| Reverb_General_2026.ir | 1 | 2 | 8192 | Azimuth | 1 | - |
+| Reverb_Movie_2026.ir | 1 | 2 | 16384 | Azimuth | 1 | - |
+| SEIR_APAC_BCM.ir | 380 | 1 | 1024 | Elevation, Azimuth, InputChannel | - | - |
+
+Only HRIR_Movie has nonzero serialized delay values. The other ten banks contain an explicit float32 zero after every channel's taps. All four BRIR banks span azimuths 0 through 355 in 5-degree steps. Each Reverb bank contains a single stereo record at azimuth 0.
+
+SEIR stores 10 Elevation values (0 through 180), 19 Azimuth values (0 through 360), and InputChannel values 1 and 2. Both angular axes step by 20. This gives 380 records, including the two azimuth endpoints. Its UserData contains SourceExtentFilterDelay = 0 and SourceExtentSizeWeight = 0.4.

@@ -71,7 +71,9 @@ The native loader byte-swaps all these integer streams. This does not change the
 
 ## Applying the General and Movie banks
 
-For a directional source, the portable loader blends each ear's HRIR taps across the selected triangle. It blends the delay scalars with the same weights, then applies one fractional delay per ear. Applying the vertex delays to the taps before interpolation gives a different filter. General's baked-delay flag sets the additional directional delay to zero. Movie stores per-ear delays ranging from 0 to 31.23333 samples. The BRIR bank uses nearest azimuth on a 5-degree grid. [IR evaluation](https://github.com/Yakov5776/win-airpods-spatial/blob/03050054313fc049d47621ba6f4c82ceb94aa726/audio/headphone/apple_binaural_ir.cpp)
+For a directional source, the portable loader blends each ear's HRIR taps across the selected triangle. It blends the delay scalars with the same weights, then applies one fractional delay per ear. Applying the vertex delays to the taps before interpolation gives a different filter. General's baked-delay flag sets the additional directional delay to zero. Movie stores per-ear delays ranging from 0 to 31.23333 samples. The BRIR bank uses nearest azimuth on a 5-degree grid. [Archived delays and grid](research/ir-inventory.md)
+
+The window and alignment values below come from reconstruction of the AudioDSP fallback at `0xFF868` and the alignment path at `0x1E5374`. Addresses identify routines in the analyzed ARM64 build.
 
 The following zero-based sample indices describe the preset fallback when the host supplies no early-reflection split override. The early bank fades out across the overlap as the late bank fades in. The late filter keeps its original time origin.
 
@@ -80,4 +82,4 @@ The following zero-based sample indices describe the preset fallback when the ho
 | General | 1436 | 1535 | 1536 | 53 samples |
 | Movie | 924 | 1023 | 1024 | 5 samples |
 
-For overlap index `i = 0..99`, the late weight is `(1 - cos(pi * (i + 1) / 101)) / 2`. The early weight follows the same sequence in reverse. The exported WAV and SOFA taps precede both windowing and alignment. A consumer implementing this fallback should preserve the time offset when trimming the leading late taps. [Window implementation](https://github.com/Yakov5776/win-airpods-spatial/blob/03050054313fc049d47621ba6f4c82ceb94aa726/audio/headphone/apple_room_windows.hpp) and [branch alignment](https://github.com/Yakov5776/win-airpods-spatial/blob/03050054313fc049d47621ba6f4c82ceb94aa726/audio/headphone/apple_room_alignment.hpp)
+For overlap index `i = 0..99`, the late weight is `(1 - cos(pi * (i + 1) / 101)) / 2`. The early weight follows the same sequence in reverse. The exported WAV and SOFA taps precede both windowing and alignment. A consumer implementing this fallback should preserve the time offset when trimming the leading late taps. [Exported coefficient layout](sofa/README.md) and [archive reader](tools/apple_formats.py)

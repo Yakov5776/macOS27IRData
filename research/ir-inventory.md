@@ -19,3 +19,9 @@ All are 48,000 Hz, int16 coefficients, float32 stored delays. Every record was d
 Only HRIR_Movie has nonzero serialized delay values. The other ten banks contain an explicit float32 zero after every channel's taps. All four BRIR banks span azimuths 0 through 355 in 5-degree steps. Each Reverb bank contains a single stereo record at azimuth 0.
 
 SEIR stores 10 Elevation values (0 through 180), 19 Azimuth values (0 through 360), and InputChannel values 1 and 2. Both angular axes step by 20. This gives 380 records, including the two azimuth endpoints. Its UserData contains SourceExtentFilterDelay = 0 and SourceExtentSizeWeight = 0.4.
+
+## Relationships between banks
+
+`BRIR_APAC_BCM.ir` and `BRIR_General_2026.ir` are identical from the first header byte through the last delay field. Both hash to SHA-256 `dd500038564afe129ad76ea371e06dadce5800a99680f5c2caaf1d0f2dc43ad3`. Their corresponding Reverb banks have the same dimensions but different coefficient data. The duplicate early bank alone cannot establish an identical acoustic result.
+
+The General and Movie HRIRs store the same 2,842 coordinate tuples in the same order. Their decoded `TriangulationData` and `ExtendedMetadata` dictionaries also match, including the vertex indices, bin data, and spherical grid metadata. This lets a reader compare the two categories at a given record index directly. Apply each bank's own coefficient scale and delay policy when comparing amplitudes or timing. [Reproducible comparisons](../tools/verify_archive.py)

@@ -14,9 +14,9 @@ Read [SPEC.md](SPEC.md), [AU preset formats](research/aupreset.md), [other binar
 
 ## Which files make up the headphone render?
 
-For General or Movie, the renderer combines three banks from the same category. HRIR supplies the directional direct path, BRIR supplies directional early reflections, and Reverb supplies a shared stereo late tail. The mixer preset supplies the channel positions and gains. Stereo input also uses the Scotty upmixer and its steering tables. Playing one exported HRIR exercises only the direct filter. [Renderer implementation](https://github.com/Yakov5776/win-airpods-spatial/blob/03050054313fc049d47621ba6f4c82ceb94aa726/audio/headphone/headphone_spatial_renderer.cpp)
+For General or Movie, the renderer combines three banks from the same category. HRIR supplies the directional direct path, BRIR supplies directional early reflections, and Reverb supplies a shared stereo late tail. The mixer preset supplies the channel positions and gains. Stereo input also uses the Scotty upmixer and its steering tables. Playing one exported HRIR exercises only the direct filter. [General and Movie processing notes](SPEC.md#applying-the-general-and-movie-banks)
 
-The six General/Movie IRs, eight AU presets, and steering table package here match the renderer checkout byte for byte. The FT, APAC_BCM, and SEIR inventory entries describe the archived bytes. Their native playback routing remains unverified. [Renderer asset manifest](https://github.com/Yakov5776/win-airpods-spatial/blob/03050054313fc049d47621ba6f4c82ceb94aa726/audio/assets/apple-native/manifest.json)
+The reconstructed route uses six General/Movie IRs, eight AU presets across the supported input layouts, and the steering table package. The FT, APAC_BCM, and SEIR inventory entries describe the archived bytes. Their native playback routing remains unverified. [IR inventory and bank comparisons](research/ir-inventory.md)
 
 ## Tools
 
@@ -28,7 +28,10 @@ py tools/ir2wav.py HRIR_Movie.ir wav_output --scaling renderer
 py -m pip install -r tools/requirements-sofa.txt
 py tools/ir2sofa.py HRIR_Movie.ir sofa_output
 py -m unittest discover -s tests -v
+py tools/verify_archive.py --sofa
 ```
+
+Run `py tools/verify_archive.py` with standard Python to decode every IR, check the bank comparisons, and compare each preset with its archived JSON. With the SOFA dependencies installed, `--sofa` also checks every export against its source IR.
 
 `ir2wav` writes unclipped IEEE float32 coefficient WAVs plus a metadata/delay sidecar. Fractional delays are preserved in the metadata sidecar. `stored` scaling applies FilterScaleFactor; `renderer` additionally applies the recovered diffuse-field normalization. Neither export is a complete Apple renderer.
 
